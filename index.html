@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magnetismo - Resumo Interativo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header p {
+            color: #7f8c8d;
+            font-size: 1.2em;
+        }
+
+        .content-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .content-section h2 {
+            color: #2c3e50;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        .content-section h3 {
+            color: #34495e;
+            font-size: 1.4em;
+            margin: 20px 0 15px 0;
+        }
+
+        .content-section p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #a8edea 0%, #fed6e3 100%);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #3498db;
+        }
+
+        .formula {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            border: 2px solid #e9ecef;
+        }
+
+        .question-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .question {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 5px solid #3498db;
+        }
+
+        .question h4 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .option:hover {
+            background: #e3f2fd;
+            border-color: #2196f3;
+        }
+
+        .option.selected {
+            background: #2196f3;
+            color: white;
+            border-color: #1976d2;
+        }
+
+        .option.correct {
+            background: #4caf50;
+            color: white;
+            border-color: #388e3c;
+        }
+
+        .option.incorrect {
+            background: #f44336;
+            color: white;
+            border-color: #d32f2f;
+        }
+
+        .option input[type="radio"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .results {
+            background: #e8f5e8;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #4caf50;
+            display: none;
+        }
+
+        .results.show {
+            display: block;
+        }
+
+        .score {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .gabarito {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 5px solid #ffc107;
+        }
+
+        .gabarito h4 {
+            color: #856404;
+            margin-bottom: 15px;
+        }
+
+        .gabarito-item {
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+        }
+
+        .navigation {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-btn {
+            display: block;
+            background: #3498db;
+            color: white;
+            padding: 8px 15px;
+            margin: 5px 0;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.9em;
+        }
+
+        .nav-btn:hover {
+            background: #2980b9;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .content-section, .question-section {
+                padding: 20px;
+            }
+            
+            .navigation {
+                position: static;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧲 Magnetismo</h1>
+            <p>Resumo Interativo com Atividades</p>
+        </div>
+
+        <div class="navigation">
+            <a href="#teoria" class="nav-btn">📚 Teoria</a>
+            <a href="#questoes" class="nav-btn">❓ Questões</a>
+            <a href="#resultados" class="nav-btn">📊 Resultados</a>
+        </div>
+
+        <!-- SEÇÃO DE TEORIA -->
+        <div id="teoria" class="content-section">
+            <h2>📚 Fundamentos do Magnetismo</h2>
+
+            <h3>1. Ímãs e Polos Magnéticos</h3>
+            <p>Imagine um ímã, como aqueles de geladeira. Ele tem duas regiões especiais onde a "força" magnética é mais forte: o <strong>polo norte (N)</strong> e o <strong>polo sul (S)</strong>.</p>
+            
+            <div class="highlight">
+                <strong>Regra Principal:</strong><br>
+                • Polos opostos se atraem: Norte atrai Sul<br>
+                • Polos iguais se repelem: Norte repele Norte e Sul repele Sul
+            </div>
+
+            <p>Uma característica muito importante dos ímãs é a <strong>inseparabilidade dos polos</strong>. Não importa em quantos pedaços você quebre um ímã, cada pedaço sempre terá um polo norte e um polo sul. É impossível ter um polo magnético isolado.</p>
+
+            <h3>2. Campo Magnético: A Região de Influência</h3>
+            <p>Todo ímã cria ao seu redor uma região de influência chamada <strong>campo magnético</strong>. É uma área invisível onde outros ímãs ou materiais magnéticos (como o ferro) sentirão a força magnética.</p>
+
+            <p>Para visualizar esse campo, usamos as <strong>linhas de campo magnético</strong>:</p>
+            <ul>
+                <li>Elas são linhas imaginárias que saem do polo norte e entram no polo sul.</li>
+                <li>Quanto mais próximas as linhas estiverem umas das outras, mais forte é o campo magnético naquela região.</li>
+            </ul>
+
+            <h3>Planeta Terra: Um Ímã Gigante!</h3>
+            <p>Nosso planeta também se comporta como um grande ímã. É por isso que as bússolas funcionam! A agulha da bússola, que é um pequeno ímã, se alinha com o campo magnético da Terra.</p>
+
+            <div class="highlight">
+                <strong>Importante:</strong><br>
+                • O Polo Norte Geográfico da Terra corresponde aproximadamente ao Polo Sul Magnético<br>
+                • O Polo Sul Geográfico da Terra corresponde aproximadamente ao Polo Norte Magnético<br>
+                • É por isso que o polo norte da bússola aponta para o Norte geográfico
+            </div>
+
+            <h3>3. Força Magnética: Ação sobre Cargas em Movimento</h3>
+            <p>O magnetismo não se resume apenas a ímãs. Cargas elétricas em movimento, como elétrons em um fio (formando uma corrente elétrica), também criam campos magnéticos e podem sofrer a ação de forças magnéticas.</p>
+
+            <p><strong>Condições para força magnética:</strong></p>
+            <ul>
+                <li>A carga deve estar em movimento (ter velocidade, v)</li>
+                <li>Ela deve estar em uma região com campo magnético (B)</li>
+                <li>A velocidade da carga não pode ser paralela à direção do campo magnético</li>
+            </ul>
+
+            <p>A força magnética (F<sub>m</sub>) é sempre perpendicular tanto à velocidade da carga quanto ao campo magnético. Isso significa que a força não aumenta nem diminui a velocidade da partícula, apenas desvia sua trajetória.</p>
+
+            <div class="formula">
+                <strong>Fórmula da Força Magnética:</strong><br>
+                F<sub>m</sub> = |q| × v × B × sin(θ)
+            </div>
+
+            <p><strong>Onde:</strong></p>
+            <ul>
+                <li>F<sub>m</sub> é a força magnética (em Newtons, N)</li>
+                <li>|q| é o módulo da carga elétrica (em Coulombs, C)</li>
+                <li>v é a velocidade da carga (em metros por segundo, m/s)</li>
+                <li>B é a intensidade do campo magnético (em Tesla, T)</li>
+                <li>θ é o ângulo entre a velocidade e o campo magnético</li>
+            </ul>
+
+            <h3>4. Indução Eletromagnética: Gerando Eletricidade com Magnetismo</h3>
+            <p>Essa é uma das descobertas mais importantes da física! O físico Michael Faraday descobriu que é possível criar uma corrente elétrica em um circuito apenas variando um campo magnético perto dele. Esse fenômeno é chamado de <strong>indução eletromagnética</strong>.</p>
+
+            <div class="highlight">
+                <strong>A chave é a variação:</strong> Não basta ter um campo magnético, ele precisa estar mudando (o ímã se movendo, ou o campo ficando mais forte ou mais fraco).
+            </div>
+
+            <p>É esse princípio que permite o funcionamento dos geradores de energia nas usinas hidrelétricas, eólicas e termoelétricas.</p>
+        </div>
+
+        <!-- SEÇÃO DE QUESTÕES -->
+        <div id="questoes" class="question-section">
+            <h2>❓ Questões para Exercitar</h2>
+            <p>Selecione uma resposta para cada questão e depois clique em "Verificar Respostas" para ver seu desempenho!</p>
+
+            <h3>Questões Conceituais</h3>
+
+            <div class="question">
+                <h4>1. Se você quebrar um ímã em forma de barra ao meio, o que acontece com os pedaços resultantes?</h4>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q1" value="a">
+                        <span>a) Um pedaço se torna um polo norte e o outro um polo sul.</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q1" value="b">
+                        <span>b) Ambos os pedaços perdem o magnetismo.</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q1" value="c">
+                        <span>c) Cada pedaço se torna um novo ímã, com seus próprios polos norte e sul.</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q1" value="d">
+                        <span>d) Os polos magnéticos se invertem nos dois pedaços.</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="question">
+                <h4>2. A agulha de uma bússola aponta para o Norte geográfico da Terra porque:</h4>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q2" value="a">
+                        <span>a) O polo norte da agulha é atraído pelo polo norte magnético da Terra.</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q2" value="b">
+                        <span>b) O polo sul da agulha é atraído pelo polo norte geográfico da Terra.</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q2" value="c">
+                        <span>c) O polo norte da agulha é atraído pelo polo sul magnético da Terra, que fica próximo ao Norte geográfico.</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q2" value="d">
+                        <span>d) A agulha se alinha com o campo elétrico da Terra.</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="question">
+                <h4>3. Qual é a principal condição para que uma corrente elétrica seja gerada em um fio condutor por indução eletromagnética?</h4>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q3" value="a">
+                        <span>a) O fio deve estar em repouso dentro de um campo magnético forte.</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q3" value="b">
+                        <span>b) Deve haver uma variação do fluxo magnético através do fio.</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q3" value="c">
+                        <span>c) O fio precisa ser aquecido na presença de um ímã.</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q3" value="d">
+                        <span>d) É necessário conectar o fio a uma bateria potente.</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="question">
+                <h4>4. Uma partícula com carga elétrica negativa é lançada em uma região de campo magnético uniforme, com sua velocidade perpendicular às linhas de campo. Qual será a trajetória descrita pela partícula?</h4>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q4" value="a">
+                        <span>a) Retilínea, na mesma direção do campo.</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q4" value="b">
+                        <span>b) Retilínea, no sentido oposto ao do campo.</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q4" value="c">
+                        <span>c) Circular.</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q4" value="d">
+                        <span>d) Parabólica.</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="question">
+                <h4>5. As linhas de campo magnético de um ímã em forma de barra são desenhadas:</h4>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q5" value="a">
+                        <span>a) Saindo do polo sul e entrando no polo norte.</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q5" value="b">
+                        <span>b) Saindo do polo norte e entrando no polo sul.</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q5" value="c">
+                        <span>c) Sempre paralelas entre si.</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q5" value="d">
+                        <span>d) Apenas no interior do ímã.</span>
+                    </label>
+                </div>
+            </div>
+
+            <h3>Questões Numéricas</h3>
+
+            <div class="question">
+                <h4>6. Um próton (q=1,6×10⁻¹⁹ C) entra em uma região de campo magnético uniforme de 2 T com uma velocidade de 3×10⁵ m/s, perpendicularmente ao campo. Qual é o valor da força magnética que atua sobre o próton?</h4>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q6" value="a">
+                        <span>a) 4,8×10⁻¹⁴ N</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q6" value="b">
+                        <span>b) 9,6×10⁻¹⁴ N</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q6" value="c">
+                        <span>c) 1,92×10⁻¹³ N</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q6" value="d">
+                        <span>d) 3,84×10⁻¹³ N</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="question">
+                <h4>7. Um elétron (q=-1,6×10⁻¹⁹ C) é lançado com velocidade de 5×10⁶ m/s em uma região com campo magnético de 0,4 T. A força magnética medida sobre ele foi de 3,2×10⁻¹³ N. Qual o seno do ângulo entre a velocidade e o campo magnético?</h4>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q7" value="a">
+                        <span>a) 0,5</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q7" value="b">
+                        <span>b) 0,7</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q7" value="c">
+                        <span>c) 1,0</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q7" value="d">
+                        <span>d) 0,9</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="question">
+                <h4>8. Uma partícula com carga elétrica de 4μC (4×10⁻⁶ C) se move com velocidade de 2×10⁴ m/s, perpendicularmente a um campo magnético. Se a força magnética que atua sobre ela é de 0,16 N, qual a intensidade do campo magnético?</h4>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q8" value="a">
+                        <span>a) 1 T</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q8" value="b">
+                        <span>b) 2 T</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q8" value="c">
+                        <span>c) 4 T</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q8" value="d">
+                        <span>d) 8 T</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="question">
+                <h4>9. Imagine uma carga de 2 C se movendo a 100 m/s paralelamente (na mesma direção) a um campo magnético de 5 T. Qual será o valor da força magnética sobre essa carga?</h4>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q9" value="a">
+                        <span>a) 1000 N</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q9" value="b">
+                        <span>b) 500 N</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q9" value="c">
+                        <span>c) 0 N</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q9" value="d">
+                        <span>d) 2000 N</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="question">
+                <h4>10. Uma partícula de carga q=5×10⁻⁶ C é lançada perpendicularmente a um campo magnético uniforme de B=4 T com velocidade v. A força magnética que atua sobre ela é F<sub>m</sub>=0,02 N. Qual é a velocidade v da partícula?</h4>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="q10" value="a">
+                        <span>a) 500 m/s</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q10" value="b">
+                        <span>b) 1000 m/s</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q10" value="c">
+                        <span>c) 2000 m/s</span>
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="q10" value="d">
+                        <span>d) 4000 m/s</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="btn-container">
+                <button class="btn" onclick="verificarRespostas()">✅ Verificar Respostas</button>
+                <button class="btn" onclick="limparRespostas()">🔄 Limpar Respostas</button>
+            </div>
+        </div>
+
+        <!-- SEÇÃO DE RESULTADOS -->
+        <div id="resultados" class="question-section">
+            <h2>📊 Resultados</h2>
+            
+            <div id="resultados-container" class="results">
+                <div class="score" id="score"></div>
+                <div class="gabarito" id="gabarito">
+                    <h4>📋 Gabarito Completo</h4>
+                    <div class="gabarito-item">
+                        <strong>1.</strong> c) Cada pedaço se torna um novo ímã, com seus próprios polos norte e sul.
+                    </div>
+                    <div class="gabarito-item">
+                        <strong>2.</strong> c) O polo norte da agulha é atraído pelo polo sul magnético da Terra, que fica próximo ao Norte geográfico.
+                    </div>
+                    <div class="gabarito-item">
+                        <strong>3.</strong> b) Deve haver uma variação do fluxo magnético através do fio.
+                    </div>
+                    <div class="gabarito-item">
+                        <strong>4.</strong> c) Circular.
+                    </div>
+                    <div class="gabarito-item">
+                        <strong>5.</strong> b) Saindo do polo norte e entrando no polo sul.
+                    </div>
+                    <div class="gabarito-item">
+                        <strong>6.</strong> b) 9,6×10⁻¹⁴ N
+                    </div>
+                    <div class="gabarito-item">
+                        <strong>7.</strong> c) 1,0
+                    </div>
+                    <div class="gabarito-item">
+                        <strong>8.</strong> b) 2 T
+                    </div>
+                    <div class="gabarito-item">
+                        <strong>9.</strong> c) 0 N
+                    </div>
+                    <div class="gabarito-item">
+                        <strong>10.</strong> b) 1000 m/s
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Gabarito das questões
+        const gabarito = {
+            q1: 'c',
+            q2: 'c',
+            q3: 'b',
+            q4: 'c',
+            q5: 'b',
+            q6: 'b',
+            q7: 'c',
+            q8: 'b',
+            q9: 'c',
+            q10: 'b'
+        };
+
+        // Adicionar eventos de clique nas opções
+        document.addEventListener('DOMContentLoaded', function() {
+            const options = document.querySelectorAll('.option');
+            options.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remover seleção anterior do mesmo grupo
+                    const radio = this.querySelector('input[type="radio"]');
+                    const name = radio.name;
+                    document.querySelectorAll(`input[name="${name}"]`).forEach(input => {
+                        input.parentElement.classList.remove('selected');
+                    });
+                    
+                    // Selecionar a opção clicada
+                    this.classList.add('selected');
+                    radio.checked = true;
+                });
+            });
+        });
+
+        function verificarRespostas() {
+            let acertos = 0;
+            const totalQuestoes = Object.keys(gabarito).length;
+            
+            // Verificar cada questão
+            for (let questao in gabarito) {
+                const respostaSelecionada = document.querySelector(`input[name="${questao}"]:checked`);
+                const opcoes = document.querySelectorAll(`input[name="${questao}"]`);
+                
+                if (respostaSelecionada) {
+                    const valorSelecionado = respostaSelecionada.value;
+                    
+                    // Remover classes anteriores
+                    opcoes.forEach(opcao => {
+                        opcao.parentElement.classList.remove('correct', 'incorrect');
+                    });
+                    
+                    // Marcar como correto ou incorreto
+                    if (valorSelecionado === gabarito[questao]) {
+                        respostaSelecionada.parentElement.classList.add('correct');
+                        acertos++;
+                    } else {
+                        respostaSelecionada.parentElement.classList.add('incorrect');
+                        // Mostrar a resposta correta
+                        opcoes.forEach(opcao => {
+                            if (opcao.value === gabarito[questao]) {
+                                opcao.parentElement.classList.add('correct');
+                            }
+                        });
+                    }
+                }
+            }
+            
+            // Mostrar resultados
+            const scoreElement = document.getElementById('score');
+            const resultadosContainer = document.getElementById('resultados-container');
+            
+            const porcentagem = Math.round((acertos / totalQuestoes) * 100);
+            scoreElement.innerHTML = `Você acertou ${acertos} de ${totalQuestoes} questões (${porcentagem}%)`;
+            
+            // Adicionar mensagem motivacional
+            let mensagem = '';
+            if (porcentagem >= 90) {
+                mensagem = '🎉 Excelente! Você domina o magnetismo!';
+            } else if (porcentagem >= 70) {
+                mensagem = '👍 Muito bom! Continue estudando!';
+            } else if (porcentagem >= 50) {
+                mensagem = '📚 Bom trabalho! Revise os conceitos!';
+            } else {
+                mensagem = '📖 Continue estudando! A prática leva à perfeição!';
+            }
+            
+            scoreElement.innerHTML += `<br><br>${mensagem}`;
+            resultadosContainer.classList.add('show');
+            
+            // Rolar para os resultados
+            document.getElementById('resultados').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function limparRespostas() {
+            // Limpar todas as seleções
+            document.querySelectorAll('input[type="radio"]').forEach(input => {
+                input.checked = false;
+                input.parentElement.classList.remove('selected', 'correct', 'incorrect');
+            });
+            
+            // Ocultar resultados
+            document.getElementById('resultados-container').classList.remove('show');
+        }
+
+        // Smooth scroll para navegação
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
